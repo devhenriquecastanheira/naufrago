@@ -1,0 +1,21 @@
+NÁUFRAGO - REGRAS
+
+1. Você enfrenta o computador em tabuleiros de 5 linhas e 5 colunas.
+2. Cada lado recebe navios de 3, 2 e 1 casas, sorteados na horizontal ou vertical.
+3. Os navios podem se encostar, mas não se sobrepõem.
+4. Você começa e cada participante tem um tiro por rodada, mesmo ao acertar.
+5. Digite linha e coluna de 1 a 5, separadas por espaço. Exemplo: 2 4.
+6. Entradas inválidas e tiros repetidos não gastam a vez.
+7. O computador escolhe tiros aleatórios sem repetição e sem olhar seus navios.
+8. Vence quem acertar as 6 partes da frota adversária primeiro.
+9. Ao vencer, o adversário não recebe um tiro extra. Não há empate.
+10. S salva a partida entre rodadas; M permite voltar ao menu.
+11. Há um único save. Salvar substitui o save anterior; novo jogo não o apaga.
+12. Pontos: 100 por acerto. Vitória soma 500 e 10 por casa ainda não atacada.
+13. Precisão: acertos divididos pelos tiros, multiplicados por 100.
+14. Ranking: maior pontuação primeiro; empates usam menos tiros e data mais antiga.
+15. Apenas partidas concluídas entram no ranking. Cada partida tem um identificador;
+    ao rejogar o mesmo save, somente o primeiro resultado registrado é mantido.
+
+Legenda: ~ água | N navio | X acerto | o tiro na água.
+Os navios do computador só são revelados ao terminar a partida.

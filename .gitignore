@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+tmp/
+output/
+dados/save.json
+dados/save.tmp
+.idea/
+.vscode/
+.env
+.env.*
+dados/ranking.csv

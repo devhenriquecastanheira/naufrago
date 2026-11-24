@@ -1,0 +1,138 @@
+# Náufrago
+
+Jogo de batalha naval para terminal em Python para Laboratório de Programação,
+Trabalho Prático 3, turma de segunda. Entrega prevista: 30/11/2026.
+
+Integrante atual: **Henrique Cesar da Silva Castanheira**.
+Responsabilidades: regras, interface, persistência, documentação e testes.
+O enunciado pede de 2 a 4 integrantes: a composição individual precisa ser
+confirmada com o professor. Não há outros integrantes cadastrados.
+
+## Instalar e jogar
+
+Requisito: Python 3.10 ou superior. Testado localmente com Python 3.14 no Windows.
+Extraia o ZIP antes de executar. Abra um terminal na pasta `naufrago`.
+
+Instalação simples:
+
+```powershell
+py -m pip install -r requirements.txt
+py main.py
+```
+
+No Linux/macOS, use `python3` no lugar de `py`. O comando `python main.py`
+também funciona quando `python` aponta para a instalação usada acima.
+
+Para manter a dependência em um ambiente virtual no Windows:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+A biblioteca externa é Colorama 0.4.6, usada nas cores do terminal. Os símbolos
+continuam distinguindo acertos, água e navios mesmo em terminais sem cores.
+O comando antigo `py batalha_naval.py` é um atalho para o mesmo programa.
+
+## Regras e comandos
+
+- Cada lado possui um tabuleiro 5 × 5 e três navios de 3, 2 e 1 casas.
+- Os navios são sorteados na horizontal ou vertical, podem se encostar e não
+  se sobrepõem. Não há posicionamento manual.
+- Você começa e cada lado dá um tiro por rodada, mesmo se acertar.
+- Digite linha e coluna de 1 a 5, como `2 4`. Entradas inválidas ou tiros
+  repetidos não gastam sua vez.
+- O computador atira aleatoriamente sem repetir posições ou consultar sua frota.
+- Vence quem acertar as seis partes da frota inimiga primeiro. Ao vencer, o
+  adversário não recebe um tiro extra.
+- Durante a partida: `S` salva; `M` volta ao menu após confirmação.
+- `Ctrl+C` encerra o programa sem salvar as alterações desde o último save.
+
+Menu: **1** novo jogo, **2** carregar, **3** ranking, **4** sair, **5** regras.
+Legenda: `~` água, `N` navio, `X` acerto, `o` tiro na água.
+
+## Pontuação e arquivos
+
+Cada acerto vale 100 pontos. A vitória acrescenta 500 pontos e mais 10 por
+posição não atacada: `100 * acertos + 500 + 10 * (25 - tiros)`.
+Na derrota, a pontuação é somente `100 * acertos`.
+A precisão é `100 * acertos / tiros` (0% antes do primeiro tiro).
+
+O ranking mostra os dez melhores resultados: mais pontos, depois menos tiros,
+depois data mais antiga. Cada partida tem um identificador; carregar o mesmo
+save e terminar novamente não duplica o registro nem altera o primeiro resultado.
+
+- `dados/save.json`: criado ao salvar; contém tabuleiros, jogador, contadores,
+  identificador, versão e ordem dos próximos tiros do computador.
+- `dados/ranking.csv`: criado ao concluir a primeira partida; recebe os resultados.
+  O repositório inclui `dados/ranking.csv.example` com o cabeçalho de referência.
+- `dados/regras.txt`: regras consultadas pela opção 5 do menu.
+
+Há **um único espaço de save**. Salvar substitui o anterior. Iniciar uma partida
+nova não apaga o save. O save permanece disponível após terminar uma partida.
+Os arquivos ficam na pasta do programa, independentemente da pasta usada para
+executar o comando. Arquivos ausentes, inválidos ou sem permissão geram mensagens;
+um save inválido não é carregado. Se o ranking falhar ao gravar, é possível tentar
+novamente. Não há serviço online, banco de dados ou coleta de informações.
+
+## Organização e conteúdo da disciplina
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `main.py` | Menu principal, rodadas e resultado final |
+| `regras.py` | Tabuleiros, frota, tiros, pontuação e validação do save |
+| `interface.py` | Entrada do jogador, tabuleiros, ranking e cores |
+| `persistencia.py` | JSON, CSV e TXT com tratamento de erros |
+| `batalha_naval.py` | Atalho de compatibilidade para iniciar o jogo |
+| `tests/test_jogo.py` | Testes automáticos, com arquivos temporários |
+| `GDD.docx` e `GDD.pdf` | Documento do jogo no modelo da disciplina |
+
+| Requisito | Onde encontrar |
+| --- | --- |
+| Tipos e conversões `int`, `float`, `str` | Coordenadas e acertos em `regras.py`; ranking em `persistencia.py` |
+| `if/elif/else`, `while` e `for` | Menu e rodada em `main.py`; tabuleiros em `regras.py` |
+| Entrada validada e f-strings | `interpretar_jogada`, `ler_opcao`, `ler_nome`, `mostrar_partida` |
+| Métodos de string | `strip`, `lower`, `split`, `join`, `isprintable` |
+| 6+ funções com parâmetros e retorno | `criar_tabuleiro`, `posicoes_disponiveis`, `posicionar_navios`, `criar_estado`, `interpretar_jogada`, `atirar`, `perdeu`, `calcular_pontos` |
+| Parâmetro com padrão | `criar_tabuleiro(tamanho=TAMANHO)` |
+| Lista, tupla e dicionário | Tabuleiros; coordenadas e frota; dicionário `estado` |
+| List comprehension | Criação dos tabuleiros e da lista de tiros |
+| 3+ módulos próprios | `main`, `regras`, `interface`, `persistencia` |
+| 2+ módulos padrão | `random`, `uuid`, `json`, `csv`, `datetime`, `pathlib`, `math` |
+| Arquivos e `try/except` | Funções de `persistencia.py` |
+| Biblioteca externa | `colorama` em `interface.py` e `requirements.txt` |
+
+## Testes
+
+```powershell
+py -m unittest discover -s tests -v
+```
+
+Se usar o ambiente virtual, substitua `py` por `.\.venv\Scripts\python.exe`.
+Os 14 testes incluem 100 partidas completas simuladas, vitória e derrota,
+entradas inválidas, tiro repetido, ocultação da frota, salvamento e retomada,
+saves corrompidos, falhas de disco, pontuação, ordenação e duplicação do ranking.
+Há também um fluxo integrado: novo jogo, salvar, menu, carregar, vencer e ranking.
+Os testes não modificam seus arquivos de dados.
+
+## Preparação para apresentar
+
+Roteiro sugerido de 9 minutos:
+
+1. Conceito, objetivo e regras do GDD (1 minuto).
+2. Mostrar o menu e jogar, explicando coordenadas e símbolos (3 minutos).
+3. Salvar, voltar ao menu e carregar; depois mostrar o ranking (2 minutos).
+4. Explicar o dicionário de estado, `jogar_rodada` e a divisão em módulos (2 minutos).
+5. Comentar uma dificuldade que você encontrou e a solução que compreendeu (1 minuto).
+
+Antes da apresentação, pratique explicar o código e teste a instalação em outro
+computador. Revise com o professor o tema e a composição do grupo. O cronograma
+do GDD reserva tempo para essa revisão e para o ensaio; não representa ensaio já feito.
+
+## Entrega
+
+O pacote `trabalho3_naufrago.zip` contém a pasta do jogo, o GDD em PDF e Word,
+o README, as regras e o ranking vazio. Não inclui ambiente virtual, caches ou
+partidas pessoais. O save é criado pela opção `S`. Atualize os integrantes no
+README e no GDD se outras pessoas entrarem no grupo e exporte novamente o PDF.
