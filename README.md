@@ -131,8 +131,10 @@ Os slides editáveis foram criados no artefato da conversa do Codex. Antes da au
 exporte a apresentação como PowerPoint pelo visualizador e teste no computador
 que será usado. As falas e orientações também estão nas notas de cada slide.
 
-Para estudar o código, consulte `estudo/GUIA_DO_CODIGO.docx` ou
-`estudo/GUIA_DO_CODIGO.md`: funções, linhas numeradas, testes e perguntas para treinar.
+Para começar a estudar, leia `estudo/GUIA_SIMPLES.docx` ou
+`estudo/GUIA_SIMPLES.md`: explicações curtas das 27 funções, exemplos de jogadas
+e frases para treinar a apresentação. Para consultar todas as linhas e os testes
+em detalhe, use `estudo/GUIA_DO_CODIGO.docx` ou `estudo/GUIA_DO_CODIGO.md`.
 
 ## Entrega
 
