@@ -131,9 +131,12 @@ Os slides editáveis foram criados no artefato da conversa do Codex. Antes da au
 exporte a apresentação como PowerPoint pelo visualizador e teste no computador
 que será usado. As falas e orientações também estão nas notas de cada slide.
 
+Para estudar o código, consulte `estudo/GUIA_DO_CODIGO.docx` ou
+`estudo/GUIA_DO_CODIGO.md`: funções, linhas numeradas, testes e perguntas para treinar.
+
 ## Entrega
 
-O pacote `trabalho3_naufrago.zip` contém a pasta do jogo, o GDD em PDF e Word,
-o README, as regras e o ranking vazio. Não inclui ambiente virtual, caches ou
-partidas pessoais. O save é criado pela opção `S`. Atualize os integrantes no
-README e no GDD se outras pessoas entrarem no grupo e exporte novamente o PDF.
+O pacote essencial `trabalho3_naufrago.zip` contém os quatro módulos do jogo,
+`requirements.txt`, `dados/regras.txt` e `README.txt` com instruções de execução.
+O save e o ranking são criados durante o uso. GDD, slides, roteiro, guia de estudo,
+testes, ambiente virtual e partidas pessoais ficam fora desse ZIP.
