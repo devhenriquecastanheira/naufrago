@@ -1,74 +1,61 @@
-# Preparação da apresentação do Náufrago
+# Apresentação do Náufrago
 
-Apresentadores: Henrique Cesar da Silva Castanheira e Fábio Barbosa Freitas.
-Duração planejada: 10 minutos, 5 minutos para cada um. Perguntas ficam depois.
+**00:00 a 05:00 — Fábio:** jogo, regras e demonstração (slides 1 a 5).
 
-## Antes da aula
+**05:00 a 10:00 — Henrique:** código, arquivos e testes (slides 6 a 10).
 
-1. Exporte os slides do visualizador como PowerPoint e teste no computador da sala.
-2. Instale a dependência do jogo: `py -m pip install -r requirements.txt`.
-3. Na pasta principal, execute `py apresentacao/preparar_demo.py`.
-4. Abra dois terminais na pasta principal e execute, um comando em cada terminal:
+Há somente uma passagem de fala, ao final do slide 5.
 
-```powershell
-py apresentacao/demo_jogadas/main.py
-py apresentacao/demo_final/main.py
-```
+## Antes de começar
 
-Se usar o ambiente virtual do projeto, substitua `py` por
-`.\.venv\Scripts\python.exe` em todos os comandos.
+1. Exporte os slides pelo visualizador e teste a apresentação.
+2. Abra uma única janela do terminal na pasta do jogo.
+3. Execute `py main.py` e deixe o menu pronto.
 
-O preparo cria duas cópias do jogo e reinicia apenas o ranking dessas cópias.
-Ele cria um save de exemplo na segunda cópia. Seus arquivos na pasta `dados/`
-do projeto principal não são alterados. Rode o preparo antes de cada ensaio,
-não durante a apresentação. No primeiro terminal, sempre escolha Novo jogo.
+Se usar o ambiente virtual, execute `.\.venv\Scripts\python.exe main.py`.
+Em outro computador, instale antes a dependência com
+`py -m pip install -r requirements.txt`.
 
-## Comandos da demonstração
+Não é necessário executar scripts de preparação ou montar uma partida.
 
-| Momento | Quem | Terminal | Comandos, um por vez |
-| --- | --- | --- | --- |
-| Slide 3, 01:30 | Henrique | demo_jogadas | `1`, `Dupla Náufrago`, `2 4`, `2 4`, `0 1` |
-| Slide 4, 02:40 | Fábio | mesmo terminal | `S`, `M`, `s`, `2` |
-| Slide 5, 04:10 | Henrique | demo_final | `2`, `5 4`, `3` |
+## Demonstração de Fábio — slide 4
 
-As duas últimas entradas do slide 3 são erros propositais: uma coordenada repetida
-e outra fora do tabuleiro. Elas não gastam a vez. A primeira jogada pode resultar
-em água ou acerto; descreva o resultado que aparecer, sem prometer um dos dois.
+Use o mesmo terminal durante toda a demonstração.
 
-No slide 4, mostre que o contador de tiros e os tabuleiros permanecem iguais ao
-carregar. Se quiser abrir o JSON, use
-`apresentacao/demo_jogadas/dados/save.json`, e não o save da segunda cópia.
+| Passo | Digite | O que mostrar |
+| --- | --- | --- |
+| 1 | `1`, depois `Dupla Naufrago` | Novo jogo e os dois tabuleiros |
+| 2 | `2 4` | Resultado do tiro e resposta do computador |
+| 3 | `2 4` novamente | O jogo recusa um tiro repetido |
+| 4 | `S` | Mensagem de partida salva |
+| 5 | `M`, depois `s` | Retorno ao menu |
+| 6 | `2` | Mesmos tabuleiros e contador ao carregar |
+| 7 | `M`, depois `s`, depois `4` | Encerrar e voltar aos slides |
 
-No slide 5, diga explicitamente que está abrindo outra partida de exemplo,
-preparada perto da vitória. Ela tem cinco acertos em cinco tiros. O tiro `5 4`
-gera o sexto acerto, a vitória, precisão de 100% e 1.290 pontos.
+O tiro pode acertar ou cair na água: descreva o que aparecer.
+Não é necessário vencer ou concluir a partida. A pontuação e o ranking serão
+explicados no slide 5. Como há um único espaço de save, salvar nesta
+demonstração substitui a partida anteriormente salva.
 
-## Ensaio e contingência
+## Ensaio
 
-- Usem um cronômetro. Os intervalos do roteiro incluem as ações no computador.
-- Treinem as passagens de fala. A alternância acontece a cada slide.
-- Se estiverem atrasados, deixem de abrir o JSON e expliquem seu conteúdo pelo slide.
-- Se o terminal falhar, usem os exemplos dos slides 3 a 5 e expliquem a limitação.
-  Não apresentem uma ilustração como se fosse uma execução ao vivo.
-- Ambos devem compreender o código inteiro. A divisão de falas não limita as
-  perguntas que o professor pode fazer a cada integrante.
-- O tempo real depende do ritmo. Ajustem as pausas no ensaio para terminar em 10:00.
+- O slide 4 tem dois minutos, incluindo fala e comandos. Reserve cerca de um
+  minuto para digitar e mostrar os resultados.
+- Fábio entrega a fala em 05:00; Henrique continua até 10:00.
+- Usem cronômetro e ajustem as pausas ao ritmo de vocês. Perguntas ficam depois.
+- Henrique explica pelos diagramas dos slides, sem precisar abrir editor,
+  outro terminal ou executar os testes durante a fala.
+- Se o terminal falhar, expliquem a sequência pelo slide 4 e sigam adiante.
+- Ambos devem compreender o código para responder às perguntas.
 
 ## Perguntas para treinar
 
-**Por que salvar os próximos tiros do computador?** Para retomar a mesma
-sequência, sem um novo sorteio ao carregar.
+**Por que o computador não repete tiros?** Cada coordenada sai da lista com `pop()`.
 
-**Por que o tabuleiro é uma lista de listas?** Para representar linhas e colunas
-e acessar cada casa por dois índices.
+**O que o JSON salva?** Tabuleiros, contadores e próximos tiros, entre outros dados do estado.
 
-**Como evitar tiros repetidos?** O jogador passa pela validação; o computador
-remove cada coordenada de sua lista com `pop()`.
-
-**Qual a diferença entre JSON e CSV aqui?** JSON guarda o estado completo e
-aninhado de uma partida; CSV guarda uma linha de resultado para cada partida.
+**Para que serve o CSV?** Para registrar o ranking, uma vez por identificador de partida.
 
 **Qual biblioteca externa é usada?** Colorama, para as cores no terminal.
 
-**Como evitar duplicação no ranking?** Cada partida tem um identificador. Se ele
-já estiver no CSV, o programa mantém o primeiro resultado registrado.
+**O que acontece com uma entrada inválida?** O jogo pede outra entrada sem gastar a vez.

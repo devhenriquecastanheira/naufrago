@@ -5,9 +5,9 @@ Trabalho Prático 3, turma de segunda. Entrega prevista: 30/11/2026.
 
 Autores: **Henrique Cesar da Silva Castanheira** e **Fábio Barbosa Freitas**.
 
-Na apresentação, Henrique explica a introdução, as jogadas, a arquitetura e os
-testes. Fábio explica as regras, os arquivos, as estruturas de dados e o código.
-O roteiro divide os 10 minutos igualmente entre os dois.
+Na apresentação, Fábio apresenta o jogo e faz a demonstração de 00:00 a 05:00.
+Henrique explica o código, os arquivos e os testes de 05:00 a 10:00.
+Há somente uma troca de apresentador.
 
 ## Instalar e jogar
 
@@ -121,11 +121,11 @@ Os testes não modificam seus arquivos de dados.
 
 O roteiro completo está em `apresentacao/ROTEIRO.docx` e na versão de consulta
 `apresentacao/ROTEIRO.md`. Ele acompanha dez slides e distribui 5 minutos para
-Henrique e 5 para Fábio, incluindo as demonstrações no terminal.
+Fábio primeiro e 5 para Henrique depois, incluindo uma demonstração simples.
 
-Consulte `apresentacao/PREPARACAO.md` para preparar as duas demonstrações sem
-alterar seu save ou ranking pessoal. A segunda usa uma partida de exemplo perto
-da vitória para mostrar o encerramento sem depender da duração de uma partida.
+Consulte `apresentacao/PREPARACAO.md` para os comandos. A demonstração usa
+apenas `py main.py`, em uma janela do terminal: iniciar, atirar, salvar e carregar.
+Não é preciso preparar uma partida ou jogar até o fim.
 
 Os slides editáveis foram criados no artefato da conversa do Codex. Antes da aula,
 exporte a apresentação como PowerPoint pelo visualizador e teste no computador
