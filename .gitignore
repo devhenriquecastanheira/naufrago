@@ -10,3 +10,5 @@ dados/save.tmp
 .env
 .env.*
 dados/ranking.csv
+apresentacao/demo_jogadas/
+apresentacao/demo_final/

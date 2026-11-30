@@ -3,10 +3,11 @@
 Jogo de batalha naval para terminal em Python para Laboratório de Programação,
 Trabalho Prático 3, turma de segunda. Entrega prevista: 30/11/2026.
 
-Integrante atual: **Henrique Cesar da Silva Castanheira**.
-Responsabilidades: regras, interface, persistência, documentação e testes.
-O enunciado pede de 2 a 4 integrantes: a composição individual precisa ser
-confirmada com o professor. Não há outros integrantes cadastrados.
+Autores: **Henrique Cesar da Silva Castanheira** e **Fábio Barbosa Freitas**.
+
+Na apresentação, Henrique explica a introdução, as jogadas, a arquitetura e os
+testes. Fábio explica as regras, os arquivos, as estruturas de dados e o código.
+O roteiro divide os 10 minutos igualmente entre os dois.
 
 ## Instalar e jogar
 
@@ -118,17 +119,17 @@ Os testes não modificam seus arquivos de dados.
 
 ## Preparação para apresentar
 
-Roteiro sugerido de 9 minutos:
+O roteiro completo está em `apresentacao/ROTEIRO.docx` e na versão de consulta
+`apresentacao/ROTEIRO.md`. Ele acompanha dez slides e distribui 5 minutos para
+Henrique e 5 para Fábio, incluindo as demonstrações no terminal.
 
-1. Conceito, objetivo e regras do GDD (1 minuto).
-2. Mostrar o menu e jogar, explicando coordenadas e símbolos (3 minutos).
-3. Salvar, voltar ao menu e carregar; depois mostrar o ranking (2 minutos).
-4. Explicar o dicionário de estado, `jogar_rodada` e a divisão em módulos (2 minutos).
-5. Comentar uma dificuldade que você encontrou e a solução que compreendeu (1 minuto).
+Consulte `apresentacao/PREPARACAO.md` para preparar as duas demonstrações sem
+alterar seu save ou ranking pessoal. A segunda usa uma partida de exemplo perto
+da vitória para mostrar o encerramento sem depender da duração de uma partida.
 
-Antes da apresentação, pratique explicar o código e teste a instalação em outro
-computador. Revise com o professor o tema e a composição do grupo. O cronograma
-do GDD reserva tempo para essa revisão e para o ensaio; não representa ensaio já feito.
+Os slides editáveis foram criados no artefato da conversa do Codex. Antes da aula,
+exporte a apresentação como PowerPoint pelo visualizador e teste no computador
+que será usado. As falas e orientações também estão nas notas de cada slide.
 
 ## Entrega
 
